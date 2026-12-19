@@ -1,0 +1,12 @@
+# secrets and build output (the original prototype files are untouched)
+.env
+.env.local
+config.h
+node_modules/
+dist/
+__pycache__/
+.pytest_cache/
+*.db
+.vercel
+face_model.yml
+dataset/

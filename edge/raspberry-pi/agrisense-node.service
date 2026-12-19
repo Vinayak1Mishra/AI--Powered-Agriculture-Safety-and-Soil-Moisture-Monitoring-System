@@ -1,0 +1,15 @@
+# sudo cp agrisense-node.service /etc/systemd/system/ && sudo systemctl enable --now agrisense-node
+[Unit]
+Description=AgriSense sensor node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/agrisense/edge/raspberry-pi
+ExecStart=/usr/bin/python3 agrisense_node.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

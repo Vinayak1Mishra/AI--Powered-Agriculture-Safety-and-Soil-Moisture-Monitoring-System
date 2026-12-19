@@ -1,0 +1,15 @@
+# sudo cp agrisense-vision.service /etc/systemd/system/ && sudo systemctl enable --now agrisense-vision
+[Unit]
+Description=AgriSense camera node
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=pi
+WorkingDirectory=/home/pi/agrisense/edge/raspberry-pi
+ExecStart=/usr/bin/python3 vision_node.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+# sensor node on a real Pi (not needed for --simulate)
+gpiozero
+adafruit-circuitpython-dht
+adafruit-circuitpython-ads1x15
+# camera node
+opencv-contrib-python-headless   # contrib is needed for the LBPH face recogniser (cv2.face); on a Pi you can use: sudo apt install python3-opencv
+numpy

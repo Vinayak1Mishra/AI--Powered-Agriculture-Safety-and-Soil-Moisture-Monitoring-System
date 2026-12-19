@@ -1,0 +1,28 @@
+// Copy this file to config.h and fill it in. config.h is in .gitignore so your Wi-Fi password and key are never committed.
+#pragma once
+
+// ---- network ----
+#define WIFI_SSID        "your-wifi-name"
+#define WIFI_PASSWORD    "your-wifi-password"
+
+// ---- your AgriSense site and this node's key (Admin page -> Register a field node) ----
+#define API_URL          "https://YOUR-SITE.vercel.app/api/ingest"
+#define DEVICE_KEY       "ag_PASTE_THE_KEY_HERE"
+
+// ---- run with no sensors at all? 1 = invented but realistic readings (good for testing the cloud end to end) ----
+#define SIMULATE_SENSORS 0
+
+// ---- pins (see docs/HARDWARE.md) ----
+#define SOIL_PIN         34     // capacitive soil sensor AOUT, must be an ADC1 pin
+#define DHT_PIN          4      // DHT22 data
+#define FLAME_PIN        27     // flame sensor DO, LOW means flame
+#define RELAY_PIN        26     // relay IN, active LOW (relay on when the pin is LOW)
+
+// ---- soil sensor calibration: read the raw number in dry air and in a glass of water, then set these ----
+#define SOIL_RAW_DRY     3200   // raw reading in dry air (0 %)
+#define SOIL_RAW_WET     1400   // raw reading fully in water (100 %)
+
+// ---- behaviour ----
+#define REPORT_INTERVAL_S   60  // how often to send a reading
+#define FAILSAFE_MIN        10  // no answer from the server for this long -> pump OFF by itself
+#define MAX_PUMP_RUN_MIN    120 // the node never runs the pump longer than this in one go, whatever the server says
